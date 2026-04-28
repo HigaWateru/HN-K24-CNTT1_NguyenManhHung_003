@@ -5,6 +5,9 @@ import demo.exam1.model.Book;
 import demo.exam1.repository.BookRepository;
 import demo.exam1.service.BookService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -23,6 +26,11 @@ public class BookServiceImpl implements BookService {
     @Override
     public List<Book> getAllBooks() {
         return bookRepository.findAll();
+    }
+
+    @Override
+    public Page<Book> getAllBooks(Pageable pageable) {
+        return bookRepository.findAll(pageable);
     }
 
     @Override
@@ -48,7 +56,8 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public List<Book> search(String keyword) {
-        return bookRepository.findAll().stream().filter(book -> book.getTitle().toLowerCase().contains(keyword.toLowerCase()) || book.getAuthor().toLowerCase().contains(keyword.toLowerCase())).toList();
+    public Page<Book> search(String keyword, Pageable pageable) {
+        return bookRepository.search(keyword, pageable);
     }
+
 }
